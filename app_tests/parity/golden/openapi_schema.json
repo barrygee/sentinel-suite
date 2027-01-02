@@ -3557,6 +3557,14 @@
       "SendingResponse": {
         "description": "Whether a message can be sent now.",
         "properties": {
+          "addedContacts": {
+            "description": "The public keys of those the operator added. The radio may not have them any more",
+            "items": {
+              "type": "string"
+            },
+            "title": "Addedcontacts",
+            "type": "array"
+          },
           "contactNames": {
             "additionalProperties": {
               "type": "string"
@@ -3581,14 +3589,6 @@
             ],
             "description": "Null while no companion radio is connected"
           },
-          "removedContacts": {
-            "description": "The public keys of those who were deleted and not added again. The radio may have them again",
-            "items": {
-              "type": "string"
-            },
-            "title": "Removedcontacts",
-            "type": "array"
-          },
           "scopes": {
             "description": "The scopes a channel can be limited to",
             "items": {
@@ -3608,7 +3608,7 @@
           "signedIn",
           "scopes",
           "contactNames",
-          "removedContacts",
+          "addedContacts",
           "radio"
         ],
         "title": "SendingResponse",
@@ -5520,7 +5520,7 @@
     },
     "/api/comms/mesh/sending/contacts/{peer_key}": {
       "delete": {
-        "description": "Take someone out of the radio's contacts, and delete their direct messages. Nothing is transmitted.\n\nSomeone who isn't in them is only kept from being offered to write to. They come back when the radio hears their advert, if it adds people by itself. The errors are\nthose of sending a message, with the reason; after one, nothing was deleted here.",
+        "description": "Take someone out of the radio's contacts, and delete their direct messages. Nothing is transmitted.\n\nThey come back when the radio hears their advert, if it adds people by itself. The errors are\nthose of sending a message, with the reason; after one, nothing was deleted here.",
         "operationId": "delete_contact_api_comms_mesh_sending_contacts__peer_key__delete",
         "parameters": [
           {
