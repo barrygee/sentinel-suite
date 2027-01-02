@@ -25,6 +25,7 @@
   after it reads (`GET`) or deletes (`DELETE`) one. `/api/comms/mesh/sending` has `contactNames`, the operator's names for people.
 - `openapi_schema.json` and `route_inventory.json`: `/api/comms/mesh/sending/channels` adds a MeshCore channel, and with its id
   after it gives its key (`GET`) or removes it (`DELETE`). Each channel in `/api/comms/mesh/sending` has an `id`.
+- `openapi_schema.json`: `/api/comms/mesh/sending` has `removedContacts`, those the operator deleted and hasn't added again.
 - `openapi_schema.json`: a message in `/api/comms/mesh/messages` has `passedOn`, whether a repeater was heard passing it on.
 
 ## Where things are
