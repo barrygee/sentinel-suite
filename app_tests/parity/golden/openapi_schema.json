@@ -314,6 +314,21 @@
         "title": "CertificateTrustIn",
         "type": "object"
       },
+      "ChannelKeyResponse": {
+        "description": "What someone needs to join a channel, besides its name.",
+        "properties": {
+          "key": {
+            "description": "Its 16 bytes in hex",
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "ChannelKeyResponse",
+        "type": "object"
+      },
       "ChannelScopeRequest": {
         "additionalProperties": false,
         "description": "The scope a channel's messages are limited to; empty leaves them to the radio's own setting.",
@@ -1604,6 +1619,29 @@
           "rssi"
         ],
         "title": "NearbyRadioResponse",
+        "type": "object"
+      },
+      "NewChannelRequest": {
+        "additionalProperties": false,
+        "description": "A channel to put on the radio. Without a key it is a new one, or the one everyone shares by its \"#\" name.",
+        "properties": {
+          "key": {
+            "default": "",
+            "pattern": "^([0-9a-fA-F]{32})?$",
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "NewChannelRequest",
         "type": "object"
       },
       "NewContactRequest": {
@@ -3380,6 +3418,11 @@
       "SendingChannelResponse": {
         "description": "A channel on the radio.",
         "properties": {
+          "id": {
+            "description": "Stands for its key, and stays the same when its place or name changes",
+            "title": "Id",
+            "type": "string"
+          },
           "index": {
             "title": "Index",
             "type": "integer"
@@ -3395,6 +3438,7 @@
           }
         },
         "required": [
+          "id",
           "index",
           "name",
           "scope"
@@ -5211,6 +5255,158 @@
           }
         },
         "summary": "Choose Channel Scope",
+        "tags": [
+          "comms",
+          "meshcore"
+        ]
+      }
+    },
+    "/api/comms/mesh/sending/channels": {
+      "post": {
+        "description": "Put a channel on the companion radio, to join others on it or to start one. Nothing is transmitted.\n\n409 is a name or key that won't do or is there already. The other errors are those of sending a\nmessage, with the reason.",
+        "operationId": "add_channel_api_comms_mesh_sending_channels_post",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "mesh_sending",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Mesh Sending",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewChannelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Channel",
+        "tags": [
+          "comms",
+          "meshcore"
+        ]
+      }
+    },
+    "/api/comms/mesh/sending/channels/{channel_id}": {
+      "delete": {
+        "description": "Take a channel off the companion radio, and delete its messages. Nothing is transmitted.\n\nThe errors are those of sending a message, with the reason; after one, nothing was deleted here.",
+        "operationId": "remove_channel_api_comms_mesh_sending_channels__channel_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channel_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Channel Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "mesh_sending",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Mesh Sending",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Channel",
+        "tags": [
+          "comms",
+          "meshcore"
+        ]
+      },
+      "get": {
+        "description": "A channel's key, to share it with others. 403 is a browser that hasn't signed in.",
+        "operationId": "read_channel_key_api_comms_mesh_sending_channels__channel_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "channel_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Channel Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "mesh_sending",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Mesh Sending",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelKeyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Channel Key",
         "tags": [
           "comms",
           "meshcore"

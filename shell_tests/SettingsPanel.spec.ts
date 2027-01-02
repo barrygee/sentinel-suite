@@ -362,7 +362,9 @@ describe('SettingsPanel', () => {
       expect(shownIds()).toEqual([
         ['COMPANION RADIO', ['comms-mesh-companion']],
         ['TRANSMIT', ['comms-mesh-sending']],
-        ['CHANNELS & SCOPES', ['comms-mesh-scopes']],
+        ['CHANNELS', ['comms-mesh-channels']],
+        ['CONTACTS', ['comms-mesh-contacts']],
+        ['SCOPES', ['comms-mesh-scopes']],
         ['MQTT BROKERS', ['comms-mesh-brokers']],
         [
           'MAP & HISTORY',

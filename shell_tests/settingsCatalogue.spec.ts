@@ -41,6 +41,8 @@ import CommsAprsKissServerControl from '@sentinel/section-comms/settings/CommsAp
 import CommsAprsRetentionControl from '@sentinel/section-comms/settings/CommsAprsRetentionControl.vue'
 import CommsMeshBrokersControl from '@sentinel/section-comms/settings/CommsMeshBrokersControl.vue'
 import CommsMeshCompanionControl from '@sentinel/section-comms/settings/CommsMeshCompanionControl.vue'
+import CommsMeshChannelsControl from '@sentinel/section-comms/settings/CommsMeshChannelsControl.vue'
+import CommsMeshContactsControl from '@sentinel/section-comms/settings/CommsMeshContactsControl.vue'
 import CommsMeshScopesControl from '@sentinel/section-comms/settings/CommsMeshScopesControl.vue'
 import CommsMeshNodesShownControl from '@sentinel/section-comms/settings/CommsMeshNodesShownControl.vue'
 import CommsMeshRetentionControl from '@sentinel/section-comms/settings/CommsMeshRetentionControl.vue'
@@ -243,6 +245,8 @@ const EXPECTED: Array<[section: string, id: string, control: SettingControl]> = 
     { component: CommsMeshCompanionControl, emits: ['stage'], layout: 'full' },
   ],
   ['comms', 'comms-mesh-sending', { component: CommsMeshSendingControl, layout: 'full' }],
+  ['comms', 'comms-mesh-channels', { component: CommsMeshChannelsControl, layout: 'full' }],
+  ['comms', 'comms-mesh-contacts', { component: CommsMeshContactsControl, layout: 'full' }],
   ['comms', 'comms-mesh-scopes', { component: CommsMeshScopesControl, layout: 'full' }],
   [
     'comms',
