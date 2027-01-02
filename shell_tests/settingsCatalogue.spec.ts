@@ -243,6 +243,8 @@ const EXPECTED: Array<[section: string, id: string, control: SettingControl]> = 
     { component: CommsMeshCompanionControl, emits: ['stage'], layout: 'full' },
   ],
   ['comms', 'comms-mesh-sending', { component: CommsMeshSendingControl, layout: 'full' }],
+  ['comms', 'comms-mesh-channels', { component: CommsMeshScopesControl, layout: 'full' }],
+  ['comms', 'comms-mesh-contacts', { component: CommsMeshScopesControl, layout: 'full' }],
   ['comms', 'comms-mesh-scopes', { component: CommsMeshScopesControl, layout: 'full' }],
   [
     'comms',

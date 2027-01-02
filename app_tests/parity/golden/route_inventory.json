@@ -396,6 +396,30 @@
     ]
   },
   {
+    "path": "/api/comms/mesh/sending/channels",
+    "type": "Route",
+    "name": "add_channel",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/comms/mesh/sending/channels/{channel_id}",
+    "type": "Route",
+    "name": "read_channel_key",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/comms/mesh/sending/channels/{channel_id}",
+    "type": "Route",
+    "name": "remove_channel",
+    "methods": [
+      "DELETE"
+    ]
+  },
+  {
     "path": "/api/comms/mesh/sending/default-scope",
     "type": "Route",
     "name": "set_default_scope",
